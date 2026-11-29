@@ -29,5 +29,15 @@ def analyze_image(frame):
         dominant_color.append("Green")
     
     print(dominant_color)
-    return size, data_type, color, brightness, lighting, blue_channel, green_channel, red_channel, dominant_intensity, dominant_color
+    return {"size": size, 
+        "data_type": data_type, 
+        "color": color, 
+        "brightness": brightness, 
+        "lighting": lighting, 
+        "blue_channel": blue_channel, 
+        "green_channel": green_channel, 
+        "red_channel": red_channel, 
+        "dominant_intensity": dominant_intensity, 
+        "dominant_color":dominant_color
+    }
     
