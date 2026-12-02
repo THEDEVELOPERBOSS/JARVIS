@@ -1,17 +1,17 @@
 from ..perception.screen_capture import get_monitors, capture_screen
 from ..perception.image_analyzer import analyze_image
+from ..perception.validation import validate_image_analysis 
 
 if __name__ == "__main__":
-    frame = capture_screen() # takes a screenshot 
+    # takes a screenshot
+    frame = capture_screen() 
+    print("Minimum pixel value:", frame.min())
+    print("Maximum pixel value:", frame.max())
+    print("Average pixel value:", frame.mean())
     analysis = analyze_image(frame)
-    
-    # checks to make sure analysis is a dictionary as not to confuse JARVIS
-    if not isinstance(analysis, dict):
-        raise TypeError("Image analyzer did not return a dictionary.")
-    
-    if ("size" not in analysis or "data_type" not in analysis or "color" not in analysis or "brightness" not in analysis or "lighting" not in analysis or "blue_channel" not in analysis or "green_channel" not in analysis or "red_channel" not in analysis or "dominant_intensity" not in analysis or "dominant_color" not in analysis): 
-        raise TypeError("Missing value in analyzer")
-    
+
+    validate_image_analysis(analysis)
+        
     print(f"""Size: {analysis["size"]}, 
         Data Type: {analysis["data_type"]}, 
         Color: {analysis["color"]}, 
