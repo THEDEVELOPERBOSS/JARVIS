@@ -13,17 +13,17 @@ def capture_screen(monitor_index=0):
         # select the monitor that you want to take a screenshot of
         selected_monitor = sct.monitors[monitor_index + 1]
         
-        # subprocess call for taking screenshot on linux
+        # subprocess call for taking screenshot on linux using grim
         result = subprocess.run(
             ["grim", "-o", selected_monitor["output"], "-"],
-            capture_output=True,
-            check=True
+            capture_output=True, # checks if the screenshot was succesfully captured
+            check=True # Also checks to see if the screenshot was taken?
         )
         
-        image_data = np.frombuffer(result.stdout, dtype=np.uint8)
-        frame = cv2.imdecode(image_data, cv2.IMREAD_COLOR)
+        image_data = np.frombuffer(result.stdout, dtype=np.uint8) # assigns 8-bit integer result to image_data
+        frame = cv2.imdecode(image_data, cv2.IMREAD_COLOR) # takes image_data and makes it into a normal image array
         # Check that decoding succeded 
-        if frame is None:
+        if frame is None: # check to see if the image actually has anything 
             raise ValueError("Failed to decode image: result.stdout may be empty or not a valid image format (PNG/JPEG).")
         print("Available monitors:", sct.monitors)
         print("Selected monitor:", selected_monitor)

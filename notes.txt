@@ -1,0 +1,32 @@
+• What keys does your monitor dictionary actually contain?
+Left, top, width, height, whether it is the primary montior or not, the output(not sure what that means)
+Evidence:
+[{'left': 0, 'top': 0, 'width': 1920, 'height': 1080, 'is_primary': False, 'output': 'eDP-1'}]
+• Does the current code fail before or during the `grim` command?
+As far as I can tell it works. Output is recieved and everything looks good.
+Evidence: 
+
+JARVIS main  ? ❯ python -m COMPUTER.tests.test_screen_capture
+Available monitors: [{'left': 0, 'top': 0, 'width': 1920, 'height': 1080}, {'left': 0, 'top': 0, 'width': 1920, 'height': 1080, 'is_primary': False, 'output': 'eDP-1'}]
+Selected monitor: {'left': 0, 'top': 0, 'width': 1920, 'height': 1080, 'is_primary': False, 'output': 'eDP-1'}
+Raw screenshot: (1080, 1920, 3) 0 255 25.318839056069958
+Minimum pixel value: 0
+Maximum pixel value: 255
+Average pixel value: 25.318839056069958
+['Blue']
+Size: (1080, 1920, 3), 
+        Data Type: uint8, 
+        Color: 3, 
+        Brightness: 25.25171199845679, 
+        Lighting: Dark, 
+        Blue Channel: 26.553568190586418, 
+        Green Channel: 25.3286222029321,
+        Red Channel: 24.074326774691357, 
+        Dominant Intensity: 26.553568190586418,
+        Dominant Color: ['Blue']
+[{'left': 0, 'top': 0, 'width': 1920, 'height': 1080, 'is_primary': False, 'output': 'eDP-1'}]
+
+JARVIS main  ? ❯ 
+• What exact exception appears?
+No exception seen.
+

@@ -27,3 +27,5 @@ def test_get_monitors():
     monitors = get_monitors()
     assert isinstance(monitors, list)
     assert len(monitors) > 0 
+    
+print(get_monitors())
