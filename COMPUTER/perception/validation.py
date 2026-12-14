@@ -1,4 +1,4 @@
-REQUIRED_IMAGE_ANALYSIS_KEYS = {
+=REQUIRED_IMAGE_ANALYSIS_KEYS = {
     "size",
     "data_type",
     "color",
@@ -20,4 +20,6 @@ def validate_image_analysis(analysis):
     if missing_keys != set():
         raise TypeError(f"{missing_keys} is missing value in analyzer")
 
+    if not isinstance(analysis["brightness"], (int, float)) or isinstance(analysis["brightness"], bool):
+        raise TypeError("Brightness must be a number")
     return True
