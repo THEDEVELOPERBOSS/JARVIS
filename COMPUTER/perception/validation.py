@@ -21,4 +21,7 @@ def validate_image_analysis(analysis):
         raise TypeError(f"{missing_keys} is missing value in analyzer")
     if not isinstance(analysis["brightness"], (int, float)) or isinstance(analysis["brightness"], bool):
         raise TypeError("Brightness must be a number")
+    allowed_brightness_values = ["Dark", "Normal", "Bright"]
+    if analysis["lighting"] not in allowed_brightness_values:
+        raise ValueError(f"Lighting value not accepted. \n Current value is {analysis['lighting']}")
     return True

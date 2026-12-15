@@ -37,8 +37,7 @@ def capture_screen(monitor_index=0):
         # Check that decoding succeded 
         if frame is None: # check to see if the image actually has anything 
             raise ValueError("Failed to decode image: result.stdout may be empty or not a valid image format (PNG/JPEG).")
-
-        
+           
 
         return frame
 
