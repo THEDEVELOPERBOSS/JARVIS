@@ -10,6 +10,12 @@ def get_monitors():
 
 def capture_screen(monitor_index=0):
     with mss.mss() as sct:
+        # checks that the monitor num is valid
+        actual_mon_num = len(sct.monitors[1:])
+        if monitor_index < 0:
+            raise ValueError(f"Monitor index cannot be negative. \nCurrent value is {monitor_index}")
+        elif actual_mon_num <= monitor_index:
+            raise ValueError(f"Monitor index cannot be greater than or equal to actual num\n Current value is {monitor_index}\n Valid range is 0-{actual_mon_num - 1}")
         # select the monitor that you want to take a screenshot of
         selected_monitor = sct.monitors[monitor_index + 1]
         
@@ -31,6 +37,7 @@ def capture_screen(monitor_index=0):
         # Check that decoding succeded 
         if frame is None: # check to see if the image actually has anything 
             raise ValueError("Failed to decode image: result.stdout may be empty or not a valid image format (PNG/JPEG).")
+
         
 
         return frame
