@@ -31,15 +31,6 @@ def capture_screen(monitor_index=0):
         # Check that decoding succeded 
         if frame is None: # check to see if the image actually has anything 
             raise ValueError("Failed to decode image: result.stdout may be empty or not a valid image format (PNG/JPEG).")
-        print("Frame Type: ", type(frame)) # shows if the frame is a numpy array 
-        print("Frame Shape: ", frame.shape)
-        print("Frame dtype: ", frame.dtype) # type of individual values stored in the arrray 
-        print("Available monitors:", sct.monitors)
-        print("Selected monitor:", selected_monitor)
-        
-
-        print("Raw screenshot:", frame.shape, frame.min(), frame.max(), frame.mean())
-
         
 
         return frame
