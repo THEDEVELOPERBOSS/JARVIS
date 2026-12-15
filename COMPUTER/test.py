@@ -1,7 +1,6 @@
-required_keys = {"size", "data_type", "color"}
-available_keys = {"size", "data_type"}
+try: 
+    if isinstance(analysis["brightness"], int): 
+        print("Validation successful.")
 
-if required_keys - available_keys != set():
-    raise TypeError("Do not match")
-
-
+except TypeError as error:
+    print(f"Validation failed: {error}")

@@ -11,6 +11,7 @@ if __name__ == "__main__":
     analysis = analyze_image(frame)
 
     validate_image_analysis(analysis)
+    print("Image analysis validated succesfully")
         
     print(f"""Size: {analysis["size"]}, 
         Data Type: {analysis["data_type"]}, 
@@ -22,10 +23,11 @@ if __name__ == "__main__":
         Red Channel: {analysis["red_channel"]}, 
         Dominant Intensity: {analysis["dominant_intensity"]},
         Dominant Color: {analysis["dominant_color"]}""")
-    
+
+    print(get_monitors())
+        
 def test_get_monitors():
     monitors = get_monitors()
     assert isinstance(monitors, list)
     assert len(monitors) > 0 
     
-print(get_monitors())
