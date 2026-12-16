@@ -22,6 +22,17 @@ def validate_image_analysis(analysis):
     if not isinstance(analysis["brightness"], (int, float)) or isinstance(analysis["brightness"], bool):
         raise TypeError("Brightness must be a number")
     allowed_brightness_values = ["Dark", "Normal", "Bright"]
+    # validation for lighting
     if analysis["lighting"] not in allowed_brightness_values:
         raise ValueError(f"Lighting value not accepted. \n Current value is {analysis['lighting']}")
+    # validation for dominant color
+    allowed_colors = ["Red", "Blue", "Green"]
+    if not isinstance(analysis["dominant_color"], list):
+        raise TypeError("Dominant Color is in string form not list")
+    elif analysis["dominant_color"] == []:
+        raise ValueError("Dominant Color is an empty list")
+    elif any(not isinstance(x, str) for x in analysis["dominant_color"]):
+        raise TypeError(f"At least one item in dominant colors is not a string")
+    elif any(color not in allowed_colors for color in analysis["dominant_color"]):
+        raise ValueError(f"Dominant Color value not accepted. \n Current value is {analysis['dominant_color']}")
     return True
