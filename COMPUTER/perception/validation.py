@@ -35,4 +35,9 @@ def validate_image_analysis(analysis):
         raise TypeError(f"At least one item in dominant colors is not a string")
     elif any(color not in allowed_colors for color in analysis["dominant_color"]):
         raise ValueError(f"Dominant Color value not accepted. \n Current value is {analysis['dominant_color']}")
+    dominant_channel = [analysis['blue_channel'], analysis['green_channel'], analysis['red_channel'], analysis['dominant_intensity']]
+    for i in dominant_channel:
+        if not isinstance(i, (int, float)) or isinstance(i, (bool)):
+            raise TypeError(f"{i} is not a numeric value")
+    
     return True
