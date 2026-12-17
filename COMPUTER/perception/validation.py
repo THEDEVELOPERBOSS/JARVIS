@@ -39,5 +39,6 @@ def validate_image_analysis(analysis):
     for i in dominant_channel:
         if not isinstance(i, (int, float)) or isinstance(i, (bool)):
             raise TypeError(f"{i} is not a numeric value")
-    
+    if analysis['color'] != 3 or isinstance(analysis['color'], (bool, float)):
+        raise TypeError(f"Color value is {analysis['color']}. \n Only 3 is allowed")
     return True
