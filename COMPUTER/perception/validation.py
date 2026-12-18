@@ -1,3 +1,5 @@
+import numpy as np 
+
 REQUIRED_IMAGE_ANALYSIS_KEYS = {
     "size",
     "data_type",
@@ -55,5 +57,7 @@ def validate_image_analysis(analysis):
         if not isinstance(i, int):
             raise TypeError(f"{analysis['size']} is not an integer. Must be a postiive integer")  
         if i <= 0:
-            raise ValueError(f"{analysis['size']} is a negative number or equals 0. Must be positive integer")    
+            raise ValueError(f"{analysis['size']} is a negative number or equals 0. Must be positive integer")
+        if np.uint8 != analysis['data_type']:
+            raise TypeError(f"Data type {analysis['data_type']} is invalid. Expected np.uint8.")    
     return True
