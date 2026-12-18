@@ -39,6 +39,21 @@ def validate_image_analysis(analysis):
     for i in dominant_channel:
         if not isinstance(i, (int, float)) or isinstance(i, (bool)):
             raise TypeError(f"{i} is not a numeric value")
+    # color validation 
     if analysis['color'] != 3 or isinstance(analysis['color'], (bool, float)):
         raise TypeError(f"Color value is {analysis['color']}. \n Only 3 is allowed")
+    # size validation
+    if not isinstance(analysis['size'], tuple):
+        raise TypeError(f"{analysis['size']} is not in tuple form")
+    len_size = len(analysis['size'])
+    if len_size != 3:
+        raise ValueError( f"{analysis['size']} must contain exactly 3 values. "
+        f"Current length is {len_size}")
+    for i in analysis['size']:
+        if isinstance(i, bool):
+            raise TypeError(f"{analysis['size']} is a boolean. Must be positve integer")      
+        if not isinstance(i, int):
+            raise TypeError(f"{analysis['size']} is not an integer. Must be a postiive integer")  
+        if i <= 0:
+            raise ValueError(f"{analysis['size']} is a negative number or equals 0. Must be positive integer")    
     return True
