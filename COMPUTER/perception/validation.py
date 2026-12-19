@@ -42,7 +42,7 @@ def validate_image_analysis(analysis):
         if not isinstance(i, (int, float)) or isinstance(i, (bool)):
             raise TypeError(f"{i} is not a numeric value")
     # color validation 
-    if analysis['color'] != 3 or isinstance(analysis['color'], (bool, float)):
+    if type(analysis['color']) is not int:
         raise TypeError(f"Color value is {analysis['color']}. \n Only 3 is allowed")
     # size validation
     if not isinstance(analysis['size'], tuple):
@@ -58,6 +58,6 @@ def validate_image_analysis(analysis):
             raise TypeError(f"{analysis['size']} is not an integer. Must be a postiive integer")  
         if i <= 0:
             raise ValueError(f"{analysis['size']} is a negative number or equals 0. Must be positive integer")
-        if np.uint8 != analysis['data_type']:
-            raise TypeError(f"Data type {analysis['data_type']} is invalid. Expected np.uint8.")    
+    if np.uint8 != analysis['data_type']:
+        raise TypeError(f"Data type {analysis['data_type']} is invalid. Expected np.uint8.")    
     return True
