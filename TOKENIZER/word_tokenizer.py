@@ -1,19 +1,18 @@
 import re
 import json
+from pathlib import Path
 
-with open("tokenizer.json", "r") as file:
+with Path(__file__).with_name("tokenizer.json").open("r", encoding="utf-8") as file:
     loaded_vocabulary = json.load(file)
 
-# validation check that is a list  
 if not isinstance(loaded_vocabulary, list):
-    raise ValueError(f"JSON file is not in a list form")
+    raise ValueError("JSON file must contain a list")
 
-# validation check that every value is a string
-if not isinstance(loaded_vocabulary, string()):
-    raise ValueError(f"JSON file value not in a string\n Specifically {words}")
+if not all(isinstance(token, str) for token in loaded_vocabulary):
+    raise ValueError("JSON file values must all be strings")
 
 if "[UNK]" not in loaded_vocabulary:
-    raise ValueError("[UNK] is missing from the vocabulary") # value error actually stops the program if an error is detected
+    raise ValueError("[UNK] is missing from the vocabulary")
 
 exists = []
 for words in loaded_vocabulary:
@@ -59,20 +58,15 @@ def decode(token_ids):
             else:
                 decoded_text = decoded_text + " " + token_text
     return decoded_text
-# testing 
-test_sentences = [
-    "Good morning, Sir!",
-    "Good evening, Sir!",
-    "Good afternoon, Sir"
-]
-for sentence in test_sentences:
-    original = sentence
-    encoded_text = encode(original)
+test_cases = {
+    "Good morning, Sir!": "Good morning, Sir!",
+    "Good evening, Sir!": "Good evening, Sir!",
+    "Good afternoon, Sir": "Good [UNK], Sir",
+}
+for sentence, expected in test_cases.items():
+    encoded_text = encode(sentence)
     decoded_text = decode(encoded_text)
-    if original == decoded_text:
+    if expected == decoded_text:
         print(f"PASS: {sentence}")
     else:
-        print(f"FAIL: {sentence}")
-print(loaded_vocabulary)
-print(type(loaded_vocabulary))
-print(type(token_to_id))
+        raise AssertionError(f"Expected {expected!r}, got {decoded_text!r}")
